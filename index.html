@@ -112,9 +112,14 @@ a:hover { color: var(--rose); }
 .theme-toggle { position: absolute; top: max(10px, env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); width: 28px; height: 28px; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; display: grid; place-items: center; z-index: 5; }
 .theme-toggle::before { content: ""; width: 13px; height: 13px; border: 1.5px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
 .theme-toggle:hover { color: var(--ochre); }
-.font-toggle { position: absolute; top: max(10px, env(safe-area-inset-top, 0px)); right: calc(max(12px, env(safe-area-inset-right, 0px)) + 30px); height: 28px; padding: 0 4px; border: 0; background: none; color: var(--muted); cursor: pointer; font: 700 0.8rem/1 var(--sans); letter-spacing: 0; z-index: 5; }
-.font-toggle:hover { color: var(--ochre); }
-.font-toggle[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.font-toggle { position: absolute; top: max(10px, env(safe-area-inset-top, 0px)); right: calc(max(12px, env(safe-area-inset-right, 0px)) + 32px); height: 28px; padding: 0 10px 0 6px; border: 0; background: none; color: #FFFFFF; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font: 500 0.7rem/1 var(--mono); letter-spacing: 0.02em; z-index: 5; }
+.font-toggle::before { content: ""; position: absolute; inset: 2px 0; background: #000000; clip-path: polygon(0 12%, 100% 0, 100% 88%, 0 100%); z-index: -1; }
+.font-toggle .fd-mark { width: 16px; height: 16px; display: grid; place-items: center; background: var(--ochre); color: #000000; clip-path: polygon(0 12%, 100% 0, 100% 88%, 0 100%); font: 700 0.78rem/1 "Instrument Sans", "Helvetica Neue", Arial, sans-serif; }
+.font-toggle .fd-mark b { display: block; padding-bottom: 1px; border-bottom: 2.5px solid currentColor; line-height: 0.8; }
+.font-toggle:hover .fd-text { text-decoration: underline; text-underline-offset: 3px; }
+.font-toggle[aria-pressed="true"] { color: var(--ochre); }
+.font-toggle[aria-pressed="true"] .fd-mark { background: #FFFFFF; }
+:root[data-theme="dark"] .font-toggle::before { box-shadow: inset 0 0 0 1px #3A3C44; }
 
 /* ---------- OpenDyslexic option (font files self-hosted, SIL OFL 1.1) ---------- */
 @font-face { font-family: "OpenDyslexic"; src: url("fonts/opendyslexic/opendyslexic-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
@@ -125,7 +130,8 @@ a:hover { color: var(--rose); }
 :root[data-font="dyslexic"] body { line-height: 1.75; }
 :root[data-font="dyslexic"] .cover { --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif; --serif: "Fraunces", Georgia, "Times New Roman", serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; }
 :root[data-font="dyslexic"] .email { font-family: var(--mono); }
-:root[data-font="dyslexic"] .logo .word, :root[data-font="dyslexic"] .font-toggle, :root[data-font="dyslexic"] .theme-toggle { font-family: "Instrument Sans", "Helvetica Neue", Arial, sans-serif; }
+:root[data-font="dyslexic"] .logo .word { font-family: "Instrument Sans", "Helvetica Neue", Arial, sans-serif; }
+:root[data-font="dyslexic"] .font-toggle { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; }
 
 /* ---------- Slanted band ---------- */
 .band { background: var(--band); clip-path: polygon(0 70px, 100% 0, 100% calc(100% - 70px), 0 100%); padding-block: 120px 130px; }
@@ -300,7 +306,7 @@ a:hover { color: var(--rose); }
 <body>
 <header class="masthead">
   <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"></button>
-  <button class="font-toggle" type="button" aria-pressed="false" aria-label="Use OpenDyslexic font" title="Use OpenDyslexic font">Aa</button>
+  <button class="font-toggle" type="button" aria-pressed="false" aria-label="Use OpenDyslexic font" title="Use OpenDyslexic font"><span class="fd-mark" aria-hidden="true"><b>a</b></span><span class="fd-text">OpenDyslexic</span></button>
   <div class="wrap">
     <a class="logo" href="#home" aria-label="Sumegh P, home">
       <span class="plane" aria-hidden="true"></span>
