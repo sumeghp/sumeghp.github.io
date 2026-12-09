@@ -1,1 +1,1 @@
-try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}
+try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("font")==="dyslexic")document.documentElement.setAttribute("data-font","dyslexic");}catch(e){}

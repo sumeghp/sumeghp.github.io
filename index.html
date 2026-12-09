@@ -112,6 +112,20 @@ a:hover { color: var(--rose); }
 .theme-toggle { position: absolute; top: max(10px, env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); width: 28px; height: 28px; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; display: grid; place-items: center; z-index: 5; }
 .theme-toggle::before { content: ""; width: 13px; height: 13px; border: 1.5px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
 .theme-toggle:hover { color: var(--ochre); }
+.font-toggle { position: absolute; top: max(10px, env(safe-area-inset-top, 0px)); right: calc(max(12px, env(safe-area-inset-right, 0px)) + 30px); height: 28px; padding: 0 4px; border: 0; background: none; color: var(--muted); cursor: pointer; font: 700 0.8rem/1 var(--sans); letter-spacing: 0; z-index: 5; }
+.font-toggle:hover { color: var(--ochre); }
+.font-toggle[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+
+/* ---------- OpenDyslexic option (font files self-hosted, SIL OFL 1.1) ---------- */
+@font-face { font-family: "OpenDyslexic"; src: url("fonts/opendyslexic/opendyslexic-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "OpenDyslexic"; src: url("fonts/opendyslexic/opendyslexic-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "OpenDyslexic"; src: url("fonts/opendyslexic/opendyslexic-latin-700-normal.woff2") format("woff2"); font-weight: 500 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "OpenDyslexic"; src: url("fonts/opendyslexic/opendyslexic-latin-700-italic.woff2") format("woff2"); font-weight: 500 900; font-style: italic; font-display: swap; }
+:root[data-font="dyslexic"] { --sans: "OpenDyslexic", "Comic Sans MS", Verdana, sans-serif; --serif: "OpenDyslexic", Verdana, sans-serif; --mono: "OpenDyslexic", ui-monospace, monospace; }
+:root[data-font="dyslexic"] body { line-height: 1.75; }
+:root[data-font="dyslexic"] .cover { --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif; --serif: "Fraunces", Georgia, "Times New Roman", serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; }
+:root[data-font="dyslexic"] .email { font-family: var(--mono); }
+:root[data-font="dyslexic"] .logo .word, :root[data-font="dyslexic"] .font-toggle, :root[data-font="dyslexic"] .theme-toggle { font-family: "Instrument Sans", "Helvetica Neue", Arial, sans-serif; }
 
 /* ---------- Slanted band ---------- */
 .band { background: var(--band); clip-path: polygon(0 70px, 100% 0, 100% calc(100% - 70px), 0 100%); padding-block: 120px 130px; }
@@ -286,6 +300,7 @@ a:hover { color: var(--rose); }
 <body>
 <header class="masthead">
   <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"></button>
+  <button class="font-toggle" type="button" aria-pressed="false" aria-label="Use OpenDyslexic font" title="Use OpenDyslexic font">Aa</button>
   <div class="wrap">
     <a class="logo" href="#home" aria-label="Sumegh P, home">
       <span class="plane" aria-hidden="true"></span>

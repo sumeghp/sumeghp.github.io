@@ -163,3 +163,21 @@
   if (mq && mq.addEventListener) mq.addEventListener('change', label);
   label();
 })();
+
+(function () {
+  var btn = document.querySelector('.font-toggle');
+  if (!btn) return;
+  var root = document.documentElement;
+  function on() { return root.getAttribute('data-font') === 'dyslexic'; }
+  function label() {
+    var t = on() ? 'Use the default font' : 'Use OpenDyslexic font';
+    btn.setAttribute('aria-pressed', on() ? 'true' : 'false');
+    btn.setAttribute('aria-label', t); btn.title = t;
+  }
+  btn.addEventListener('click', function () {
+    if (on()) { root.removeAttribute('data-font'); try { localStorage.removeItem('font'); } catch (e) {} }
+    else { root.setAttribute('data-font', 'dyslexic'); try { localStorage.setItem('font', 'dyslexic'); } catch (e) {} }
+    label();
+  });
+  label();
+})();
